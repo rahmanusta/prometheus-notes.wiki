@@ -2,10 +2,10 @@
 
 Service discovery, alert manager, event collector in time series.
 
-== How to run prometheus (http://localhost:9090)
+How to run prometheus (http://localhost:9090)::
 ./prometheus --config.file=prometheus.yml
 
-== How to run alert manager (http://localhost:9093)
+How to run alert manager (http://localhost:9093)::
 ./alertmanager --config.file=simple.yml
 
 .prometheus.yml
