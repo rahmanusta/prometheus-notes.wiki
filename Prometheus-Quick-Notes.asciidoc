@@ -1,0 +1,101 @@
+Prometheus Quick Notes
+Service discovery, alert manager, event collector in time series.
+
+How to run prometheus (http://localhost:9090)
+./prometheus --config.file=prometheus.yml
+
+How to run alert manager (http://localhost:9093)
+./alertmanager --config.file=simple.yml
+
+.prometheus.yml
+----
+# my global config
+global:
+  scrape_interval:     15s # Set the scrape interval to every 15 seconds. Default is every 1 minute.
+  evaluation_interval: 15s # Evaluate rules every 15 seconds. The default is every 1 minute.
+  # scrape_timeout is set to the global default (10s).
+
+# Alertmanager configuration
+alerting:
+  alertmanagers:
+  - static_configs:
+    - targets:
+      - localhost:9093 #default port
+
+# Load rules once and periodically evaluate them according to the global 'evaluation_interval'.
+rule_files:
+  # - "first_rules.yml"
+  # - "second_rules.yml"
+
+# A scrape configuration containing exactly one endpoint to scrape:
+# Here it's Prometheus itself.
+scrape_configs:
+  # The job name is added as a label `job=<job_name>` to any timeseries scraped from this config.
+  - job_name: 'prometheus'
+
+    # metrics_path defaults to '/metrics'
+    # scheme defaults to 'http'.
+    static_configs:
+      - targets: ['localhost:9090']
+----
+
+.simple.yml
+----
+global:
+  smtp_smarthost: 'smtp_host:port'
+  smtp_from: 'from_email_address'
+  smtp_require_tls: false
+
+route:
+  receiver: 'receiverX'
+  group_by: ['alertname', 'cluster']
+  group_wait: 30s
+  group_interval: 5m
+  repeat_interval: 3h
+
+  routes:
+  - match_re:
+      service: ^(foo1|foo2|baz)$
+    receiver: receiverX
+    routes:
+    - match:
+        severity: critical
+      receiver: receiverY
+
+inhibit_rules:
+- source_match:
+    severity: 'critical'
+  target_match:
+    severity: 'warning'
+  equal: ['alertname']
+
+receivers:
+- name: 'receiverX'
+  email_configs:
+  - to: 'your_email_address'
+
+- name: 'receiverY'
+  email_configs:
+  - to: 'your_email_address'
+  - send_resolved: true
+----
+
+Alert endpoint
+http://localhost:9093/api/v1/alerts
+
+Alert format
+It should be in [] form and respect to schema
+https://github.com/prometheus/alertmanager/blob/master/examples/ha/send_alerts.sh
+
+[{
+    "labels": {
+       "alertname": "baz",
+	   "service": "baz",
+       "dev": "sda1",
+       "instance": "example1"
+     },
+     "annotations": {
+        "info": "The disk sda1 is running full",
+        "summary": "please check the instance example1"
+      }
+}]
