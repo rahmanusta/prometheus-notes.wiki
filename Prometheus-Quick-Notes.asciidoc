@@ -1,4 +1,6 @@
-////== Prometheus Quick Notes
+////
+== Prometheus Quick Notes
+////
 
 Service discovery, alert manager, event collector in time series.
 
