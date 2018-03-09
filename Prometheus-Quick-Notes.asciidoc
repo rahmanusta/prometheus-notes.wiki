@@ -1,10 +1,11 @@
-Prometheus Quick Notes
+== Prometheus Quick Notes
+
 Service discovery, alert manager, event collector in time series.
 
-How to run prometheus (http://localhost:9090)
+== How to run prometheus (http://localhost:9090)
 ./prometheus --config.file=prometheus.yml
 
-How to run alert manager (http://localhost:9093)
+== How to run alert manager (http://localhost:9093)
 ./alertmanager --config.file=simple.yml
 
 .prometheus.yml
@@ -80,10 +81,11 @@ receivers:
   - send_resolved: true
 ----
 
-Alert endpoint
+== Alert endpoint
 http://localhost:9093/api/v1/alerts
 
-Alert format
+== Alert format
+
 It should be in [] form and respect to schema
 https://github.com/prometheus/alertmanager/blob/master/examples/ha/send_alerts.sh
 
