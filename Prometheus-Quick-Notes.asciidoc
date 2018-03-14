@@ -80,7 +80,6 @@ receivers:
 - name: 'receiverY'
   email_configs:
   - to: 'your_email_address'
-  - send_resolved: true
 ----
 
 == Alert endpoint
